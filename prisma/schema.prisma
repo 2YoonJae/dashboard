@@ -1,0 +1,19 @@
+// Prisma 7: DB 주소는 prisma.config.ts에서 읽는다 (여기에는 url을 쓰지 않는다)
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 공정 라인 하나
+model Line {
+  id    Int    @id
+  name  String
+  yield Float // 수율 (%)
+  temp  Float // 온도 (℃)
+
+  @@map("lines")
+}

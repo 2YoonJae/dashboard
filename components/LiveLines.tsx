@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import KpiCard from "@/components/KpiCard";
-import { initialLines, nextTick, TEMP_LIMIT, type Line } from "@/lib/mock";
+import { nextTick, TEMP_LIMIT, type Line } from "@/lib/mock";
 import { useDashboardStore } from "@/lib/store";
 
-// 1초마다 가짜 데이터를 갱신해서 KPI 카드와 라인 표를 그린다
-export default function LiveLines() {
+// DB에서 받은 라인 값에서 시작해 1초마다 화면에서만 조금씩 흔들어 보여 준다
+export default function LiveLines({ initialLines }: { initialLines: Line[] }) {
   const [lines, setLines] = useState<Line[]>(initialLines);
   const selectedLineId = useDashboardStore((s) => s.selectedLineId);
 
@@ -15,14 +15,14 @@ export default function LiveLines() {
     return () => clearInterval(timer);
   }, []);
 
-  const avgYield = lines.reduce((sum, l) => sum + l.yield, 0) / lines.length;
+  const avgYield = lines.length ? lines.reduce((sum, l) => sum + l.yield, 0) / lines.length : 0;
   const alarms = lines.filter((l) => l.temp > TEMP_LIMIT).length;
 
   return (
     <>
       <section className="grid grid-cols-3 gap-4">
         <KpiCard title="평균 수율" value={`${avgYield.toFixed(1)}%`} />
-        <KpiCard title="가동 라인" value={`${lines.length} / 4`} />
+        <KpiCard title="가동 라인" value={`${lines.length} / ${initialLines.length}`} />
         <KpiCard title="온도 알람" value={`${alarms}건`} warn={alarms > 0} />
       </section>
 

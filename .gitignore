@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env (DB 연결 문자열 등 비밀값)
+.env*
+!.env.example
+
+# prisma generated client
+/lib/generated/

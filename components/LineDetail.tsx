@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import KpiCard from "@/components/KpiCard";
-import { initialLines, nextTick, TEMP_LIMIT, type Line } from "@/lib/mock";
+import { nextTick, TEMP_LIMIT, type Line } from "@/lib/mock";
 import { useDashboardStore } from "@/lib/store";
 
-// 라인 하나의 수율과 온도를 1초마다 보여 준다
-export default function LineDetail({ lineId }: { lineId: number }) {
-  const [lines, setLines] = useState<Line[]>(initialLines);
+// DB에서 받은 라인 하나의 수율과 온도를 1초마다 보여 준다
+export default function LineDetail({ initialLine }: { initialLine: Line }) {
+  const lineId = initialLine.id;
+  const [lines, setLines] = useState<Line[]>([initialLine]);
   const selectLine = useDashboardStore((s) => s.selectLine);
 
   // 주소로 바로 들어와도 선택된 라인이 맞게 저장되도록
@@ -20,7 +21,7 @@ export default function LineDetail({ lineId }: { lineId: number }) {
     return () => clearInterval(timer);
   }, []);
 
-  const line = lines.find((l) => l.id === lineId)!;
+  const line = lines[0];
   const isAlarm = line.temp > TEMP_LIMIT;
 
   return (

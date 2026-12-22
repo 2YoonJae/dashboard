@@ -3,8 +3,12 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
 
+// 시드는 session pooler(DIRECT_URL)를 우선 쓴다
+const url = new URL((process.env.DIRECT_URL || process.env.DATABASE_URL)!);
+url.searchParams.delete("pgbouncer");
+
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+  adapter: new PrismaPg({ connectionString: url.toString() }),
 });
 
 const lines = [
